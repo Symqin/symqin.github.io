@@ -15,6 +15,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/patrick_hand.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
@@ -34,11 +35,14 @@
 
   <section class="hero">
     <div class="room">
-      <img src="img/room.webp" width="2048" height="1280" fetchpriority="high"
+      <picture>
+        <source media="(max-width: 560px)" srcset="img/room-tall.webp" width="1082" height="1900">
+        <img src="img/room.webp" width="2048" height="1280" fetchpriority="high"
            alt="A pencil drawing of a sunny workroom: a desk with code on the monitor, a stack of books and a small ESP32 board, next to a window over green hills.">
+      </picture>
       <span class="led" aria-hidden="true"></span>
     </div>
-    <div class="sheet intro">
+    <div class="sheet pinned intro">
       <h1>Syahril Mutaqin</h1>
       <p class="role">Software developer, now deep into IoT</p>
       <p>I build web and mobile apps, and lately the small devices that talk to them. Games are what I make on the side.</p>
@@ -49,63 +53,73 @@
     </div>
   </section>
 
-  <section class="band teal" id="iot">
+  <section class="band mat" id="iot">
     <div class="wrap">
       <h2>Devices that talk to apps</h2>
 
-      <article class="sheet project">
-        <div class="text">
+      <article class="sheet pinned medimind">
+        <div class="head">
           <h3>MediMind</h3>
           <p class="what">A pillbox that reminds you, and tells your family</p>
-          <p>Three compartments for morning, noon and night. Magnetic sensors notice when a lid opens, and the family follows along in a Flutter app.</p>
-          <p>Schedules and alarms run on the box itself, so the buzzer still rings when the Wi-Fi is down. The history waits in a queue and syncs when the connection returns.</p>
-          <p class="made">ESP32, C++, Firebase, Flutter. Group project for Embedded Systems, 2026.</p>
-          <p class="actions"><a class="button" href="https://github.com/Symqin/Medimind">MediMind on GitHub</a></p>
+          <p>Three compartments for morning, noon and night. Magnetic sensors notice when a lid opens, and the dose is written down by itself.</p>
         </div>
-        <div class="photos lead-photo">
-          <img class="photo left" src="img/medimind-box.webp" width="960" height="738" loading="lazy" alt="The MediMind box: three clear lids with pills inside, a small screen, a buzzer, a yellow button and three lights.">
-          <img class="photo right" src="img/medimind-today.webp" width="560" height="372" loading="lazy" alt="MediMind app: it is time for the noon dose, with a button to silence the buzzer.">
-          <img class="photo left" src="img/medimind-stats.webp" width="560" height="372" loading="lazy" alt="MediMind app statistics: 18 of 19 doses taken in the last 7 days.">
+        <figure class="photo labelled">
+          <img src="img/medimind-box.webp" width="960" height="738" loading="lazy" alt="The MediMind box: three clear lids with pills inside, a small screen, a buzzer, a yellow button and three lights.">
+          <svg viewBox="0 0 960 738" aria-hidden="true">
+            <path pathLength="1" d="M112 112C150 150 190 200 214 262M196 246l19 18 7-26"/>
+            <path pathLength="1" d="M96 588C92 520 104 440 134 388M114 398l21-12 3 25"/>
+            <path pathLength="1" d="M352 640C400 580 432 480 442 396M424 412l19-18 13 23"/>
+            <path pathLength="1" d="M850 600C800 580 726 540 684 470M684 498l-2-30 26 14"/>
+            <text x="34" y="96">screen</text><text x="34" y="640">lights</text><text x="250" y="694">buzzer</text><text x="800" y="654">mute</text>
+          </svg>
+        </figure>
+        <div class="note" aria-hidden="true">
+          <svg viewBox="0 0 120 60"><path pathLength="1" d="M4 14C40 2 84 10 108 44M88 42l21 4 2-22"/></svg>
+          <p>and the family sees it here</p>
+        </div>
+        <div class="phone"><img src="img/medimind-today.webp" width="480" height="1066" loading="lazy" alt="MediMind app in demo mode: it is time for the noon dose, with a button to silence the buzzer."></div>
+        <p class="story">Alarms run on the box itself, so the buzzer still rings when the <span class="whole">Wi-Fi</span> is down. The history waits in a queue and syncs when the connection returns.</p>
+        <div class="foot">
+          <p class="made">ESP32, C++, Firebase, Flutter. Group project for Embedded Systems, 2026.</p>
+          <a class="button" href="https://github.com/Symqin/Medimind">MediMind on GitHub</a>
         </div>
       </article>
 
-      <article class="sheet project flip">
+      <article class="sheet kraft">
+        <div class="collage">
+          <img class="photo" src="img/charity-box.webp" width="760" height="838" loading="lazy" alt="The finished charity box, green with black edges, standing on a carpet.">
+          <img class="photo" src="img/charity-dashboard.webp" width="760" height="570" loading="lazy" alt="A laptop showing the charity box dashboard.">
+        </div>
         <div class="text">
           <h3>Smart Charity Box</h3>
           <p class="what">It recognises the money and notices a thief</p>
           <p>A camera photographs each banknote and a YOLO model reads its value. A motion sensor tells whether the box is being shaken, lifted or tipped over.</p>
           <dl class="figures">
-            <div><dt>86.7%</dt><dd>of 700 banknotes it had never seen, read correctly</dd></div>
+            <div><dt>86.7%</dt><dd>of 700 new banknotes read correctly</dd></div>
             <div><dt>89.8%</dt><dd>of box movements classified correctly</dd></div>
           </dl>
           <p class="made">ESP32, ESP32-CAM, Python, YOLO, Streamlit. Team BesokKamis, Samsung Innovation Campus Batch 8, 2026.</p>
           <p class="actions"><a class="button" href="https://github.com/Sup3rL/sic_kotakamal">Charity box on GitHub</a></p>
         </div>
-        <div class="photos two">
-          <img class="photo left" src="img/charity-box.webp" width="760" height="838" loading="lazy" alt="The finished charity box, green with black edges, standing on a carpet.">
-          <img class="photo right" src="img/charity-dashboard.webp" width="760" height="570" loading="lazy" alt="A laptop showing the charity box dashboard.">
-        </div>
       </article>
 
-      <article class="sheet project small">
+      <article class="sheet index-card">
+        <img class="photo" src="img/lab-ldr.webp" width="430" height="430" loading="lazy" alt="An Arduino Uno wired to a breadboard with a light sensor.">
         <div class="text">
-          <h3>Lab sketches</h3>
-          <p class="what">34 small programs for sensors and motors</p>
-          <p>Where the bigger devices started: temperature, distance, motion and light sensors, keypads, servos and displays. Two of them grew into a smart greenhouse and a parking gate that counts cars.</p>
+          <h3>Where it started</h3>
+          <p>34 small programs for sensors, keypads, servos and displays. Two grew into a smart greenhouse and a parking gate that counts cars.</p>
           <p class="actions"><a class="button" href="https://github.com/Symqin/Embed_system">Sketches on GitHub</a></p>
-        </div>
-        <div class="photos">
-          <img class="photo right" src="img/lab-ldr.webp" width="430" height="573" loading="lazy" alt="An Arduino Uno wired to a breadboard with a light sensor.">
         </div>
       </article>
     </div>
   </section>
 
-  <section class="band wall" id="apps">
+  <section class="band graph" id="apps">
     <div class="wrap">
       <h2>Web and mobile apps</h2>
 
-      <article class="sheet project">
+      <article class="desk">
+        <div class="monitor"><img src="img/facility.webp" width="900" height="463" loading="lazy" alt="The admin dashboard with report counts and charts."></div>
         <div class="text">
           <h3>Campus Facility Management</h3>
           <p class="what">Report a broken chair, follow the repair</p>
@@ -113,56 +127,55 @@
           <p class="made">React, Express, PostgreSQL, Docker. Final project for Platform-Based Programming, 2026.</p>
           <p class="actions"><a class="button" href="https://github.com/Symqin/Facility-management">Facility app on GitHub</a></p>
         </div>
-        <div class="photos">
-          <img class="photo right" src="img/facility.webp" width="900" height="463" loading="lazy" alt="The admin dashboard with report counts and charts.">
-        </div>
       </article>
 
-      <div class="grid">
-        <article class="sheet card">
-          <img class="photo phone" src="img/growly.webp" width="300" height="643" loading="lazy" alt="Growly's list of daily habits.">
+      <div class="pair">
+        <article class="pocket">
+          <div class="phone"><img src="img/growly.webp" width="300" height="643" loading="lazy" alt="Growly's list of daily habits."></div>
           <div>
             <h3>Growly</h3>
-            <p>A daily habit tracker with streaks, and reminders that arrive on time even when the phone is asleep.</p>
+            <p>Track a habit, keep the streak, get reminded on time.</p>
             <p class="made">Flutter, Firebase</p>
             <p class="actions"><a class="button" href="https://github.com/Symqin/Growly">Growly code</a></p>
           </div>
         </article>
-        <article class="sheet card">
-          <img class="photo phone" src="img/yorozuya.webp" width="300" height="643" loading="lazy" alt="Yorozuya's shop home screen.">
+        <article class="pocket">
+          <div class="phone"><img src="img/yorozuya.webp" width="300" height="643" loading="lazy" alt="Yorozuya's shop home screen."></div>
           <div>
             <h3>Yorozuya</h3>
-            <p>A small shop in your pocket: browse, search, fill a cart, check out and look back at old orders.</p>
+            <p>A small shop, from browsing to checkout and old orders.</p>
             <p class="made">Flutter, BLoC, Firestore</p>
             <p class="actions"><a class="button" href="https://github.com/Symqin/yorozuya">Yorozuya code</a></p>
           </div>
         </article>
-        <article class="sheet card tall">
-          <img class="photo" src="img/quizify.webp" width="600" height="532" loading="lazy" alt="Quizify's upload form with number of questions and difficulty.">
+      </div>
+
+      <div class="pair windows">
+        <article>
+          <div class="window"><img src="img/quizify.webp" width="600" height="362" loading="lazy" alt="Quizify's upload form for a PDF or pasted text."></div>
           <h3>Quizify</h3>
           <p>Give it a PDF of your study notes and it writes a quiz about them.</p>
           <p class="made">Next.js, Gemini API</p>
           <p class="actions"><a class="button" href="https://github.com/Symqin/quizify">Quizify code</a></p>
         </article>
-        <article class="sheet card tall">
-          <img class="photo" src="img/hadith.webp" width="760" height="362" loading="lazy" alt="A result page that flags a text as a likely fabricated hadith.">
+        <article>
+          <div class="window"><img src="img/hadith.webp" width="600" height="362" loading="lazy" alt="A result page that flags a text as a likely fabricated hadith."></div>
           <h3>Hadith Expert System</h3>
           <p>Checks a text for signs of a fabricated hadith, and shows which rules it used to decide.</p>
           <p class="made">JavaScript, forward chaining</p>
-          <p class="actions"><a class="button main" href="https://hadistexpertsystem.netlify.app/">Try it</a> <a class="button" href="https://github.com/Symqin/ExpertSystemHadist">Hadith checker code</a></p>
+          <p class="actions"><a class="button main" href="https://hadistexpertsystem.netlify.app/">Try it</a> <a class="button" href="https://github.com/Symqin/ExpertSystemHadist">Hadith code</a></p>
         </article>
       </div>
 
-      <article class="sheet project flip">
+      <article class="desk tests">
+        <ul class="sheet checklist" aria-label="Tested parts of OrangeHRM">
+          <li>Login</li><li>Staff directory</li><li>Recruitment</li><li>What the server answers</li>
+        </ul>
         <div class="text">
           <h3>Tests for OrangeHRM</h3>
           <p class="what">24 tests that click through an HR app like a person would</p>
-          <p>They cover login, the staff directory and recruitment, and check what the server answers as well as what the screen shows.</p>
           <p class="made">Cypress, JavaScript, Page Object Model. SanberCode QA final project, 2026.</p>
           <p class="actions"><a class="button" href="https://github.com/Symqin/final-projectQa-Sanbercode">Tests on GitHub</a></p>
-        </div>
-        <div class="photos">
-          <img class="photo left" src="img/orangehrm.webp" width="900" height="412" loading="lazy" alt="Cypress running the login tests next to the OrangeHRM page.">
         </div>
       </article>
     </div>
@@ -170,9 +183,9 @@
 
   <section class="band night" id="games">
     <div class="wrap">
-      <h2>After hours, I make games</h2>
+      <h2>Games, after hours</h2>
       <p class="lead">A hobby that taught me to care about how things feel. The drawings on this page come from one of them.</p>
-      <ul class="album">
+      <ul class="album" tabindex="0" aria-label="Games">
         <li><a class="polaroid" href="https://symqin.itch.io/when-did-it-fade">
           <img src="img/game-fade.webp" width="460" height="365" loading="lazy" alt="">
           <b>When Did It Fade</b><span>Two detectives look for a missing person nobody will name.</span></a></li>
@@ -207,27 +220,25 @@
     </div>
   </section>
 
-  <section class="band wall" id="path">
-    <div class="wrap path">
-      <div class="sheet ruled">
-        <h2>How I got here</h2>
-        <ol class="steps">
-          <li><time>Aug 2026 to now</time><h3>AI Fullstack Developer Cohort, Asah led by Dicoding</h3><p>Building the team capstone "Dee Kitchen": a React catalogue, an Express API and a FastAPI chatbot.</p></li>
-          <li><time>Jul 2025 to Aug 2026</time><h3>Academic Development, HIMTI UIN Jakarta</h3><p>Ran peer tutoring for more than 60 students in discrete mathematics, basic electronics and programming.</p></li>
-          <li><time>Dec 2024 to Aug 2026</time><h3>Member, Google Developer Group on Campus UIN Jakarta</h3><p>Workshops and study jams on web development, AI and software engineering.</p></li>
-          <li><time>2024 to now</time><h3>Informatics Engineering, UIN Syarif Hidayatullah Jakarta</h3><p>Fifth semester, GPA 3.91 of 4.00.</p></li>
-        </ol>
-      </div>
-      <div class="sheet notes">
-        <h2>Certificates</h2>
+  <section class="band pavement" id="path">
+    <div class="wrap">
+      <h2>How I got here</h2>
+      <ol class="hopscotch">
+        <li><time>2024</time><div><h3>Informatics Engineering, UIN Syarif Hidayatullah Jakarta</h3><p>Now in my fifth semester, GPA 3.91 of 4.00.</p></div></li>
+        <li><time>Dec 2024</time><div><h3>Google Developer Group on Campus UIN Jakarta</h3><p>Member until Aug 2026. Workshops on web development, AI and software engineering.</p></div></li>
+        <li><time>Jul 2025</time><div><h3>Academic Development, HIMTI UIN Jakarta</h3><p>Ran peer tutoring for more than 60 students, until Aug 2026.</p></div></li>
+        <li><time>Aug 2026</time><div><h3>AI Fullstack Developer Cohort, Asah led by Dicoding</h3><p>Now building the team capstone "Dee Kitchen" with React, Express and FastAPI.</p></div></li>
+      </ol>
+      <div class="sheet pinned notes">
+        <h3>Certificates</h3>
         <ul>
           <li>AWS re/Start Graduate <span>AWS, 2026</span></li>
-          <li>Red Hat System Administration I and II <span>Red Hat, 2026</span></li>
+          <li>System Administration I and II <span>Red Hat, 2026</span></li>
           <li>Associate Data Scientist <span>Digital Talent Scholarship, 2026</span></li>
-          <li>Quality Assurance and QA Automation <span>SanberCode and TumbuHub, 2026</span></li>
+          <li>QA and QA Automation <span>SanberCode and TumbuHub, 2026</span></li>
           <li>React Web Development <span>Dicoding, 2026</span></li>
-          <li>2D Game Development with Godot <span>Codelamp, 2026</span></li>
-          <li>Flutter Mobile App Development <span>SanberCode</span></li>
+          <li>2D Game Development <span>Codelamp, 2026</span></li>
+          <li>Flutter App Development <span>SanberCode</span></li>
           <li>Java Foundations <span>Oracle</span></li>
         </ul>
       </div>
@@ -235,7 +246,7 @@
   </section>
 
   <section class="street" id="contact">
-    <div class="sheet contact">
+    <div class="sheet pinned contact">
       <h2>Say hello</h2>
       <p>I'm open to internships and good collaborations, near Depok or online.</p>
       <p class="actions">
