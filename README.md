@@ -1,6 +1,6 @@
 # Portfolio on paper
 
-Live at https://symqin.github.io/porto-kertas/
+Live at https://symqin.github.io/
 
 Plain HTML and CSS with one tiny script, no build step. Open `index.html`, or serve the folder:
 
